@@ -1,1 +1,537 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дом 120 м² на участке 20 сот. — Ямская</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root {
+  --body-bg: #f8f9fa;
+  --card-bg: #fff;
+  --text-color: #222;
+  --header-bg: rgba(255,255,255,0.97);
+  --header-border: rgba(0,0,0,0.06);
+  --stat-card-bg: #f8f9fa;
+  --feature-bg: #f8f9fa;
+  --spec-odd: #fafafa;
+  --spec-border: #f0f0f0;
+  --price-color: #0b7e8c;
+  --stat-value-color: #222;
+  --section-title-color: #111;
+  --desc-text: #444;
+  --spec-label: #888;
+  --hero-counter-bg: rgba(0,0,0,0.6);
+  --hero-arrow-bg: rgba(255,255,255,0.85);
+  --hero-arrow-color: #333;
+  --hero-arrow-hover-bg: #fff;
+  --mortgage-pill-bg: #e6f4f6;
+  --mortgage-pill-text: #0b7e8c;
+  --contact-bg: #fff;
+  --map-placeholder-bg: #e9ecef;
+  --share-btn-bg: #f0f0f0;
+  --share-btn-hover-bg: #e0e0e0;
+  --location-address-bg: #f8f9fa;
+  --lightbox-bg: rgba(0,0,0,0.92);
+  --lightbox-btn-color: #fff;
+}
+[data-theme="dark"] {
+  --body-bg: #121212;
+  --card-bg: #1e1e1e;
+  --text-color: #e0e0e0;
+  --header-bg: rgba(30,30,30,0.97);
+  --header-border: rgba(255,255,255,0.08);
+  --stat-card-bg: #2a2a2a;
+  --feature-bg: #2a2a2a;
+  --spec-odd: #2a2a2a;
+  --spec-border: #333;
+  --price-color: #20b2aa;
+  --stat-value-color: #e0e0e0;
+  --section-title-color: #eee;
+  --desc-text: #bbb;
+  --spec-label: #aaa;
+  --hero-counter-bg: rgba(0,0,0,0.8);
+  --hero-arrow-bg: rgba(50,50,50,0.9);
+  --hero-arrow-color: #eee;
+  --hero-arrow-hover-bg: #555;
+  --mortgage-pill-bg: #1a3a3a;
+  --mortgage-pill-text: #4dd0e1;
+  --contact-bg: #1e1e1e;
+  --map-placeholder-bg: #2a2a2a;
+  --share-btn-bg: #333;
+  --share-btn-hover-bg: #444;
+  --location-address-bg: #2a2a2a;
+  --lightbox-bg: rgba(0,0,0,0.95);
+  --lightbox-btn-color: #ccc;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--body-bg);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+/* Header */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--header-border);
+  backdrop-filter: blur(12px);
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.header-left { display: flex; align-items: center; gap: 12px; }
+.header-logo { font-size: 20px; }
+.header-title { font-weight: 600; font-size: 15px; color: var(--text-color); }
+.header-subtitle { font-size: 12px; color: var(--spec-label); }
+.header-right { display: flex; align-items: center; gap: 8px; }
+#themeToggle {
+  background: none; border: none; font-size: 24px;
+  cursor: pointer; padding: 6px; border-radius: 50%;
+  transition: background 0.2s; line-height: 1;
+}
+#themeToggle:hover { background: var(--share-btn-bg); }
+.status-badge {
+  display: inline-block; background: #27ae60; color: #fff;
+  font-size: 11px; font-weight: 600; padding: 3px 10px;
+  border-radius: 20px; letter-spacing: 0.3px;
+}
+.container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+/* Hero */
+.hero {
+  margin-top: 60px; position: relative; width: 100%; height: 55vh;
+  min-height: 350px; overflow: hidden;
+}
+.hero img { width: 100%; height: 100%; object-fit: cover; }
+.hero-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.6));
+  padding: 30px 20px; text-align: center;
+}
+.hero-overlay span {
+  color: #fff; font-size: 16px; font-weight: 500;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  animation: bounce 2s infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+/* Sections */
+.section { padding: 40px 0; }
+.section-title {
+  font-size: 28px; font-weight: 700; color: var(--section-title-color);
+  margin-bottom: 24px; padding-bottom: 10px;
+  border-bottom: 3px solid #0174FC; display: inline-block;
+}
+.card { background: var(--card-bg); border-radius: 16px; box-shadow: 0 2px 16px rgba(0,0,0,0.06); padding: 32px; margin-bottom: 20px; }
+/* Price */
+.price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px; margin-bottom: 28px; }
+.price { font-size: 42px; font-weight: 800; color: var(--price-color); }
+.price-label { font-size: 16px; color: var(--spec-label); font-weight: 400; }
+.price-per-meter { font-size: 20px; font-weight: 600; color: var(--text-color); }
+.mortgage-pill {
+  display: inline-block; background: var(--mortgage-pill-bg); color: var(--mortgage-pill-text);
+  font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 24px;
+}
+/* Stats Grid */
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+.stat-card {
+  background: var(--stat-card-bg); border-radius: 14px; padding: 18px 16px;
+  text-align: center; transition: transform 0.2s;
+}
+.stat-card:hover { transform: translateY(-2px); }
+.stat-icon {
+  width: 44px; height: 44px; border-radius: 50%; display: flex;
+  align-items: center; justify-content: center; font-size: 20px; margin: 0 auto 10px;
+}
+.stat-icon.blue { background: #e3f0ff; } .stat-icon.green { background: #e3f9e5; }
+.stat-icon.orange { background: #fff3e0; } .stat-icon.pink { background: #fce4ec; }
+.stat-icon.purple { background: #f3e5f5; } .stat-icon.cyan { background: #e0f7fa; }
+.stat-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--spec-label); margin-bottom: 4px; }
+.stat-value { font-size: 20px; font-weight: 700; color: var(--stat-value-color); }
+/* Features */
+.features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.feature-item {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--feature-bg); padding: 12px 16px; border-radius: 12px;
+  font-size: 14px; color: var(--text-color);
+}
+.feature-check { color: #27ae60; font-weight: 700; font-size: 18px; }
+/* Gallery */
+.gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.gallery-item {
+  aspect-ratio: 4/3; overflow: hidden; border-radius: 12px; cursor: pointer;
+  transition: transform 0.3s; position: relative;
+}
+.gallery-item:hover { transform: scale(1.03); }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+/* Description */
+.desc-text { font-size: 16px; line-height: 1.8; color: var(--desc-text); }
+.desc-text p { margin-bottom: 12px; }
+.desc-text ul { list-style: none; padding: 0; margin-bottom: 12px; }
+.desc-text ul li { padding: 4px 0 4px 20px; position: relative; }
+.desc-text ul li::before { content: "•"; position: absolute; left: 0; color: #0174FC; font-weight: 700; }
+/* Specs */
+.specs-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.spec-row {
+  display: flex; justify-content: space-between; padding: 10px 16px;
+  border-bottom: 1px solid var(--spec-border);
+}
+.spec-row:nth-child(odd) { background: var(--spec-odd); }
+.spec-label { color: var(--spec-label); font-size: 14px; }
+.spec-value { font-weight: 600; color: var(--text-color); font-size: 14px; }
+/* Contact */
+.contact-section { text-align: center; padding: 32px; background: var(--contact-bg); border-radius: 16px; box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+.contact-name { font-size: 20px; font-weight: 700; color: var(--text-color); margin-bottom: 8px; }
+.contact-phone { font-size: 24px; font-weight: 700; color: #0174FC; }
+.contact-phone a { color: #0174FC; text-decoration: none; }
+.contact-phone a:hover { text-decoration: underline; }
+/* Footer */
+.footer { text-align: center; padding: 32px 16px; color: var(--spec-label); font-size: 13px; line-height: 1.8; }
+/* Lightbox */
+.lightbox {
+  display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--lightbox-bg); z-index: 1000;
+  justify-content: center; align-items: center;
+}
+.lightbox.open { display: flex; }
+.lightbox-img { max-width: 90vw; max-height: 90vh; object-fit: contain; border-radius: 8px; }
+.lightbox-close {
+  position: absolute; top: 20px; right: 28px; font-size: 36px;
+  color: var(--lightbox-btn-color); cursor: pointer; background: none; border: none;
+  z-index: 1001;
+}
+.lightbox-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  font-size: 48px; color: var(--lightbox-btn-color); cursor: pointer;
+  background: none; border: none; padding: 12px 16px; z-index: 1001;
+  transition: opacity 0.2s; opacity: 0.7;
+}
+.lightbox-arrow:hover { opacity: 1; }
+.lightbox-prev { left: 16px; }
+.lightbox-next { right: 16px; }
+@media (max-width: 768px) {
+  .header { padding: 8px 12px; }
+  .header-subtitle { display: none; }
+  .hero { height: 40vh; min-height: 280px; }
+  .section { padding: 24px 0; }
+  .card { padding: 20px; }
+  .price { font-size: 32px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .features-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .specs-grid { grid-template-columns: 1fr; }
+  .section-title { font-size: 22px; }
+}
+@media (max-width: 480px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .price-row { gap: 8px; }
+}
+</style>
+</head>
+<body>
 
+<header class="header">
+  <div class="header-left">
+    <span class="header-logo">🏠</span>
+    <span class="status-badge">Продажа</span>
+    <div>
+      <div class="header-title">Дом 120 м² · 20 сот.</div>
+      <div class="header-subtitle">Ямская слобода, Старый Оскол</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <button id="themeToggle" onclick="toggleTheme()">🌙</button>
+  </div>
+</header>
+
+<section class="hero">
+  <img src="https://30.img.avito.st/image/1/1.qf8fgra4BRYpK8cTQZyE-V0jBxChI4ceaSYHFK8rDRyp.nLD_Ac7WTO1-WgxMUULyEzbUifqjD6Z4Yzcf3EiqjCQ?cqp=2.TSzMy-m0u9ojo94xoNTr4TIkcUBjMu1L_y5Z6Lr-VHA-3xfoRpsvf1jN4IBF36LEO13sxOCjYv9KRoXzpmAFvKTQ" alt="Дом 120 м²" loading="eager">
+  <div class="hero-overlay"><span>📸 Фотогалерея снизу ↓</span></div>
+</section>
+
+<div class="container">
+  <!-- Price -->
+  <section class="section">
+    <div class="card">
+      <div class="price-row">
+        <span class="price">7 200 000 ₽</span>
+        <span class="price-label">за объект</span>
+        <span class="price-per-meter">60 000 ₽/м²</span>
+        <span class="mortgage-pill">🏦 В ипотеку от 81 682 ₽/мес</span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue">🛏️</div>
+          <div class="stat-label">Комнат</div>
+          <div class="stat-value">5</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">📐</div>
+          <div class="stat-label">Площадь дома</div>
+          <div class="stat-value">120 м²</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange">🏡</div>
+          <div class="stat-label">Участок</div>
+          <div class="stat-value">20 сот.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon pink">🏗️</div>
+          <div class="stat-label">Этажей</div>
+          <div class="stat-value">2</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple">🧱</div>
+          <div class="stat-label">Материал</div>
+          <div class="stat-value">Газоблоки</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon cyan">🚿</div>
+          <div class="stat-label">Санузел</div>
+          <div class="stat-value">Совмещ.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Advantages -->
+  <section class="section">
+    <h2 class="section-title">✅ Преимущества</h2>
+    <div class="features-grid">
+      <div class="feature-item"><span class="feature-check">✓</span> Асфальтированная дорога</div>
+      <div class="feature-item"><span class="feature-check">✓</span> Забор по периметру</div>
+      <div class="feature-item"><span class="feature-check">✓</span> Остановка рядом</div>
+      <div class="feature-item"><span class="feature-check">✓</span> Газовое отопление</div>
+      <div class="feature-item"><span class="feature-check">✓</span> Центральное водоснабжение</div>
+      <div class="feature-item"><span class="feature-check">✓</span> Утеплённые стены, облицованы кирпичом</div>
+      <div class="feature-item"><span class="feature-check">✓</span> Окна ПВХ</div>
+      <div class="feature-item"><span class="feature-check">✓</span> Гараж на две машины</div>
+      <div class="feature-item"><span class="feature-check">✓</span> Продаётся с мебелью и техникой</div>
+      <div class="feature-item"><span class="feature-check">✓</span> Ухоженный участок с плодовыми деревьями</div>
+      <div class="feature-item"><span class="feature-check">✓</span> Развитая инфраструктура</div>
+      <div class="feature-item"><span class="feature-check">✓</span> Улицы освещаются</div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section">
+    <h2 class="section-title">📸 Фотогалерея</h2>
+    <div class="card">
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item" onclick="openLightbox(0)"><img src="https://30.img.avito.st/image/1/1.qf8fgra4BRYpK8cTQZyE-V0jBxChI4ceaSYHFK8rDRyp.nLD_Ac7WTO1-WgxMUULyEzbUifqjD6Z4Yzcf3EiqjCQ?cqp=2.TSzMy-m0u9ojo94xoNTr4TIkcUBjMu1L_y5Z6Lr-VHA-3xfoRpsvf1jN4IBF36LEO13sxOCjYv9KRoXzpmAFvKTQ" alt="Фото 1" loading="lazy"></div>
+        <div class="gallery-item" onclick="openLightbox(1)"><img src="https://20.img.avito.st/image/1/1.dfnW-ba42RDgUBsVsIBy-ZRY2xZoWFsYoF3bEmZQ0Rpg.CvtpA2fJSMcBa8FRmgwMi46CyOcM3h5AY65rI-CyB08?cqp=2.TSzMy-m0u9ojo94xoNTr4TIkcUBjMu1L_y5Z6Lr-VHA-3xfoRpsvf1jN4IBF36LEO13sxOCjYv9KRoXzpmAFvKTQ" alt="Фото 2" loading="lazy"></div>
+        <div class="gallery-item" onclick="openLightbox(2)"><img src="https://90.img.avito.st/image/1/1.NYeEsba4mW6yGFtr4v0-h8YQm2g6EBtm8hWbbDQYkWQy.nUvesyIBRXAW58L3G0N88lWoYv_SX7e2gSBJAm6JrJs" alt="Фото 3" loading="lazy"></div>
+        <div class="gallery-item" onclick="openLightbox(3)"><img src="https://90.img.avito.st/image/1/1.Os5RZ7a4lidnzlQiKUMuzxPGlCHvxhQvJ8OUJeHOni3n.HDYW-rP0D8Gq1MNiFxjQRdhvQWlSXgHfEziu5j08nSw" alt="Фото 4" loading="lazy"></div>
+        <div class="gallery-item" onclick="openLightbox(4)"><img src="https://80.img.avito.st/image/1/1.s61ta7a4H0Rbwt1BB0Xiqi_KHULTyp1MG88dRt3CF07b.FfUrmwCV9a3YE5l2ajd8QwahmzKnYwXljzNIUhzIUts" alt="Фото 5" loading="lazy"></div>
+        <div class="gallery-item" onclick="openLightbox(5)"><img src="https://10.img.avito.st/image/1/1.mf8wgra4NRYGK_cTDuS2-XIjNxCOI7ceRiY3FIArPRyG.Nm9hE6IPBhtmpGYy0VcBMDlL3uXcLotwrl4D3ERDX_s?cqp=2.TSzMy-m0u9ojo94xoNTr4TIkcUBjMu1L_y5Z6Lr-VHA-3xfoRpsvf1jN4IBF36LEO13sxOCjYv9KRoXzpmAFvKTQ" alt="Фото 6" loading="lazy"></div>
+        <div class="gallery-item" onclick="openLightbox(6)"><img src="https://90.img.avito.st/image/1/1.SYoXjLa45WMhJSdmCdVYi1Ut52WpLWdrYSjnYacl7Wmh.CvYz3-eniEU_CV09GTFFrWCNEuWGCe99Iilpf9BqOIE" alt="Фото 7" loading="lazy"></div>
+        <div class="gallery-item" onclick="openLightbox(7)"><img src="https://70.img.avito.st/image/1/1.u0Pxtba4F6rHHNWvi7eZRLMUFaxPFJWihxEVqEEcH6BH.eIwhcumtLrSc7KXofFe7YyCKmzr_QAD24GEY8WsnPb8" alt="Фото 8" loading="lazy"></div>
+        <div class="gallery-item" onclick="openLightbox(8)"><img src="https://80.img.avito.st/image/1/1.63nSNra4R5Dkn4WViFGpb-qWRZZsl8WYpJJFkmKfT5pk.Piz31fGc2CkW8x0_pAtHNN8brg49OV3Awgl95nTHmrU" alt="Фото 9" loading="lazy"></div>
+        <div class="gallery-item" onclick="openLightbox(9)"><img src="https://70.img.avito.st/image/1/1.4c7ZAra4TSfvq48ilynQzpujTyFno88vr6ZPJWmrRS1v.V8HFO2gstpNHw5vS2cqPRqpO6U8S16EuldXrplHlXig" alt="Фото 10" loading="lazy"></div>
+        <div class="gallery-item" onclick="openLightbox(10)"><img src="https://70.img.avito.st/image/1/1.-gZShra4Vu9kL5TqKqnrBxAnVOnsJ9TnJCJU7eIvXuXk.d2IlAM7xHi1zRhTpTY91ZOstDoosguJgH1fnZlqrCqw" alt="Фото 11" loading="lazy"></div>
+        <div class="gallery-item" onclick="openLightbox(11)"><img src="https://70.img.avito.st/image/1/1.N4fwJ7a4m27Gjllrkn9hgLKGmWhOhhlmhoOZbECOk2RG.S16HG0ksv38fae5rIM5EP4EhElv3hJUZjNJircVXiwE" alt="Фото 12" loading="lazy"></div>
+        <div class="gallery-item" onclick="openLightbox(12)"><img src="https://40.img.avito.st/image/1/1.JN6_kra4iDeJO0oy-_Ih3v0zijEBMwo_yTaKNQ87gD0J.sLjnqKNOjscuxSJCu5QMkkrRpiTz5aYKqksmXd1Fx5c" alt="Фото 13" loading="lazy"></div>
+        <div class="gallery-item" onclick="openLightbox(13)"><img src="https://10.img.avito.st/image/1/1.iQuXi7a4JeKhIufnid3gCtUqJ-QpKqfq4S8n4CciLegh.4DDJDHS6lx2RNgBK-Q3hXEeksyRi_4827VLVNnKOWcE?cqp=2.TSzMy-m0u9ojo94xoNTr4TIkcUBjMu1L_y5Z6Lr-VHA-3xfoRpsvf1jN4IBF36LEO13sxOCjYv9KRoXzpmAFvKTQ" alt="Фото 14" loading="lazy"></div>
+        <div class="gallery-item" onclick="openLightbox(14)"><img src="https://90.img.avito.st/image/1/1.48npCra4TyDfo40loymT_KqrTSZXq80on65NIlmjRypf.HH6tbMm4HNMQx1s9XmroiorcXJiK7CZTFD7oqTy62mc" alt="Фото 15" loading="lazy"></div>
+        <div class="gallery-item" onclick="openLightbox(15)"><img src="https://40.img.avito.st/image/1/1.-mMSgLa4VookKZSPav_ZZFAhVIysIdSCZCRUiKIpXoCk.BQM_RaR1jT9wNqNL94DxTbso7NE--yHCOtP98glrt-4" alt="Фото 16" loading="lazy"></div>
+        <div class="gallery-item" onclick="openLightbox(16)"><img src="https://00.img.avito.st/image/1/1.Os9up7a4liZYDlQjFvMxzywGlCDQBhQuGAOUJN4OnizY.x5eDli006wPMKiZyPxSyPxp2CxEvTP6WNg2s7wSoiqE?cqp=2.TSzMy-m0u9ojo94xoNTr4TIkcUBjMu1L_y5Z6Lr-VHA-3xfoRpsvf1jN4IBF36LEO13sxOCjYv9KRoXzpmAFvKTQ" alt="Фото 17" loading="lazy"></div>
+        <div class="gallery-item" onclick="openLightbox(17)"><img src="https://40.img.avito.st/image/1/1.M7lfgba4n1BpKF1NMYlAjBwgnVbhIB1YKSWdUu8ol1rp.luCgNvY9jTBSUXL8yows2S_02FAheQQNIQ19bY5FyIk" alt="Фото 18" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Description -->
+  <section class="section">
+    <h2 class="section-title">📝 Описание</h2>
+    <div class="card">
+      <div class="desc-text">
+        <p>Продается жилой дом в слобода <strong>"Ямская"</strong>, общей площадью <strong>120 кв.м.</strong>, на земельном участке <strong>20 соток</strong>.</p>
+        <p>Дом выполнен по <strong>индивидуальному проекту</strong>, из качественных европейских материалов:</p>
+        <ul>
+          <li>Фундамент свайно-ленточный</li>
+          <li>Стены — газоблок, утеплены, облицованы кирпичом</li>
+          <li>Окна ПВХ</li>
+          <li>Крыша — шифер</li>
+          <li>Котельная + кладовая</li>
+          <li>Забор по периметру</li>
+        </ul>
+        <p><strong>Планировка 1 этаж:</strong></p>
+        <ul>
+          <li>Холл</li>
+          <li>Гостиная</li>
+          <li>Просторная кухня</li>
+          <li>Спальная комната</li>
+          <li>Совмещенный санузел</li>
+          <li>Подвал</li>
+        </ul>
+        <p><strong>2 этаж:</strong></p>
+        <ul>
+          <li>Две спальные комнаты</li>
+          <li>Гардеробная</li>
+        </ul>
+        <p><strong>Коммуникации:</strong> Электричество, центральное водоснабжение, газ (котёл) — дом отапливается, канализация — септик переливной.</p>
+        <p>Территория земельного участка <strong>ухоженная</strong>, посажены плодовые, декоративные деревья и кустарники, имеется <strong>гараж на две машины</strong> (внутри без отделки).</p>
+        <p>Район социально развит, дороги асфальтированы, улицы освещаются. В шаговой доступности находятся: остановка, магазин.</p>
+        <p>Дом продается <strong>со всей мебелью и бытовой техникой</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specs -->
+  <section class="section">
+    <h2 class="section-title">📋 Характеристики</h2>
+    <div class="card">
+      <div class="specs-grid">
+        <div class="spec-row"><span class="spec-label">Количество комнат</span><span class="spec-value">5</span></div>
+        <div class="spec-row"><span class="spec-label">Площадь дома</span><span class="spec-value">120 м²</span></div>
+        <div class="spec-row"><span class="spec-label">Площадь участка</span><span class="spec-value">20 сот.</span></div>
+        <div class="spec-row"><span class="spec-label">Этажей в доме</span><span class="spec-value">2</span></div>
+        <div class="spec-row"><span class="spec-label">Категория земель</span><span class="spec-value">ИЖС</span></div>
+        <div class="spec-row"><span class="spec-label">Материал стен</span><span class="spec-value">Газоблоки</span></div>
+        <div class="spec-row"><span class="spec-label">Электричество</span><span class="spec-value">Есть</span></div>
+        <div class="spec-row"><span class="spec-label">Газ</span><span class="spec-value">Есть</span></div>
+        <div class="spec-row"><span class="spec-label">Отопление</span><span class="spec-value">Газовое</span></div>
+        <div class="spec-row"><span class="spec-label">Водоснабжение</span><span class="spec-value">Центральное</span></div>
+        <div class="spec-row"><span class="spec-label">Канализация</span><span class="spec-value">Септик переливной</span></div>
+        <div class="spec-row"><span class="spec-label">Санузел</span><span class="spec-value">Совмещенный</span></div>
+        <div class="spec-row"><span class="spec-label">Ремонт</span><span class="spec-value">Косметический</span></div>
+        <div class="spec-row"><span class="spec-label">Транспорт</span><span class="spec-value">Асфальт. дорога, ост.</span></div>
+        <div class="spec-row"><span class="spec-label">Забор</span><span class="spec-value">По периметру</span></div>
+        <div class="spec-row"><span class="spec-label">Гараж</span><span class="spec-value">На 2 машины</span></div>
+        <div class="spec-row"><span class="spec-label">Мебель</span><span class="spec-value">Входит в продажу</span></div>
+        <div class="spec-row"><span class="spec-label">Подвал</span><span class="spec-value">Есть</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section class="section">
+    <h2 class="section-title">📍 Расположение</h2>
+    <div class="card">
+      <p style="color: var(--desc-text); font-size: 15px;">
+        Белгородская обл., Старооскольский г.о., Старый Оскол,<br>
+        историческая местность Ямская слобода
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section">
+    <h2 class="section-title">📞 Контакты</h2>
+    <div class="contact-section">
+      <div class="contact-name">📋 Малек — агент недвижимости</div>
+      <div class="contact-phone"><a href="tel:+79611889644">+7 961 188 96 44</a></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    © 2026 Все права защищены<br>
+    Источник: Avito.ru | ID объявления: 7794329004 | Обновлено: май 2026
+  </footer>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightboxOutside(event)">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <button class="lightbox-arrow lightbox-prev" onclick="prevImage()">‹</button>
+  <img class="lightbox-img" id="lightboxImg" alt="">
+  <button class="lightbox-arrow lightbox-next" onclick="nextImage()">›</button>
+</div>
+
+<script>
+const galleryImages = [
+  "https://30.img.avito.st/image/1/1.qf8fgra4BRYpK8cTQZyE-V0jBxChI4ceaSYHFK8rDRyp.nLD_Ac7WTO1-WgxMUULyEzbUifqjD6Z4Yzcf3EiqjCQ?cqp=2.TSzMy-m0u9ojo94xoNTr4TIkcUBjMu1L_y5Z6Lr-VHA-3xfoRpsvf1jN4IBF36LEO13sxOCjYv9KRoXzpmAFvKTQ",
+  "https://20.img.avito.st/image/1/1.dfnW-ba42RDgUBsVsIBy-ZRY2xZoWFsYoF3bEmZQ0Rpg.CvtpA2fJSMcBa8FRmgwMi46CyOcM3h5AY65rI-CyB08?cqp=2.TSzMy-m0u9ojo94xoNTr4TIkcUBjMu1L_y5Z6Lr-VHA-3xfoRpsvf1jN4IBF36LEO13sxOCjYv9KRoXzpmAFvKTQ",
+  "https://90.img.avito.st/image/1/1.NYeEsba4mW6yGFtr4v0-h8YQm2g6EBtm8hWbbDQYkWQy.nUvesyIBRXAW58L3G0N88lWoYv_SX7e2gSBJAm6JrJs",
+  "https://90.img.avito.st/image/1/1.Os5RZ7a4lidnzlQiKUMuzxPGlCHvxhQvJ8OUJeHOni3n.HDYW-rP0D8Gq1MNiFxjQRdhvQWlSXgHfEziu5j08nSw",
+  "https://80.img.avito.st/image/1/1.s61ta7a4H0Rbwt1BB0Xiqi_KHULTyp1MG88dRt3CF07b.FfUrmwCV9a3YE5l2ajd8QwahmzKnYwXljzNIUhzIUts",
+  "https://10.img.avito.st/image/1/1.mf8wgra4NRYGK_cTDuS2-XIjNxCOI7ceRiY3FIArPRyG.Nm9hE6IPBhtmpGYy0VcBMDlL3uXcLotwrl4D3ERDX_s?cqp=2.TSzMy-m0u9ojo94xoNTr4TIkcUBjMu1L_y5Z6Lr-VHA-3xfoRpsvf1jN4IBF36LEO13sxOCjYv9KRoXzpmAFvKTQ",
+  "https://90.img.avito.st/image/1/1.SYoXjLa45WMhJSdmCdVYi1Ut52WpLWdrYSjnYacl7Wmh.CvYz3-eniEU_CV09GTFFrWCNEuWGCe99Iilpf9BqOIE",
+  "https://70.img.avito.st/image/1/1.u0Pxtba4F6rHHNWvi7eZRLMUFaxPFJWihxEVqEEcH6BH.eIwhcumtLrSc7KXofFe7YyCKmzr_QAD24GEY8WsnPb8",
+  "https://80.img.avito.st/image/1/1.63nSNra4R5Dkn4WViFGpb-qWRZZsl8WYpJJFkmKfT5pk.Piz31fGc2CkW8x0_pAtHNN8brg49OV3Awgl95nTHmrU",
+  "https://70.img.avito.st/image/1/1.4c7ZAra4TSfvq48ilynQzpujTyFno88vr6ZPJWmrRS1v.V8HFO2gstpNHw5vS2cqPRqpO6U8S16EuldXrplHlXig",
+  "https://70.img.avito.st/image/1/1.-gZShra4Vu9kL5TqKqnrBxAnVOnsJ9TnJCJU7eIvXuXk.d2IlAM7xHi1zRhTpTY91ZOstDoosguJgH1fnZlqrCqw",
+  "https://70.img.avito.st/image/1/1.N4fwJ7a4m27Gjllrkn9hgLKGmWhOhhlmhoOZbECOk2RG.S16HG0ksv38fae5rIM5EP4EhElv3hJUZjNJircVXiwE",
+  "https://40.img.avito.st/image/1/1.JN6_kra4iDeJO0oy-_Ih3v0zijEBMwo_yTaKNQ87gD0J.sLjnqKNOjscuxSJCu5QMkkrRpiTz5aYKqksmXd1Fx5c",
+  "https://10.img.avito.st/image/1/1.iQuXi7a4JeKhIufnid3gCtUqJ-QpKqfq4S8n4CciLegh.4DDJDHS6lx2RNgBK-Q3hXEeksyRi_4827VLVNnKOWcE?cqp=2.TSzMy-m0u9ojo94xoNTr4TIkcUBjMu1L_y5Z6Lr-VHA-3xfoRpsvf1jN4IBF36LEO13sxOCjYv9KRoXzpmAFvKTQ",
+  "https://90.img.avito.st/image/1/1.48npCra4TyDfo40loymT_KqrTSZXq80on65NIlmjRypf.HH6tbMm4HNMQx1s9XmroiorcXJiK7CZTFD7oqTy62mc",
+  "https://40.img.avito.st/image/1/1.-mMSgLa4VookKZSPav_ZZFAhVIysIdSCZCRUiKIpXoCk.BQM_RaR1jT9wNqNL94DxTbso7NE--yHCOtP98glrt-4",
+  "https://00.img.avito.st/image/1/1.Os9up7a4liZYDlQjFvMxzywGlCDQBhQuGAOUJN4OnizY.x5eDli006wPMKiZyPxSyPxp2CxEvTP6WNg2s7wSoiqE?cqp=2.TSzMy-m0u9ojo94xoNTr4TIkcUBjMu1L_y5Z6Lr-VHA-3xfoRpsvf1jN4IBF36LEO13sxOCjYv9KRoXzpmAFvKTQ",
+  "https://40.img.avito.st/image/1/1.M7lfgba4n1BpKF1NMYlAjBwgnVbhIB1YKSWdUu8ol1rp.luCgNvY9jTBSUXL8yows2S_02FAheQQNIQ19bY5FyIk"
+];
+
+let currentIndex = 0;
+
+function openLightbox(index) {
+  currentIndex = index;
+  document.getElementById('lightboxImg').src = galleryImages[currentIndex];
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeLightboxOutside(e) {
+  if (e.target === e.currentTarget) closeLightbox();
+}
+
+function prevImage() {
+  currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+  document.getElementById('lightboxImg').src = galleryImages[currentIndex];
+}
+
+function nextImage() {
+  currentIndex = (currentIndex + 1) % galleryImages.length;
+  document.getElementById('lightboxImg').src = galleryImages[currentIndex];
+}
+
+document.addEventListener('keydown', function(e) {
+  const lb = document.getElementById('lightbox');
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') prevImage();
+  if (e.key === 'ArrowRight') nextImage();
+});
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const btn = document.getElementById('themeToggle');
+  if (html.getAttribute('data-theme') === 'dark') {
+    html.setAttribute('data-theme', 'light');
+    btn.textContent = '🌙';
+    localStorage.setItem('theme', 'light');
+  } else {
+    html.setAttribute('data-theme', 'dark');
+    btn.textContent = '☀️';
+    localStorage.setItem('theme', 'dark');
+  }
+}
+
+(function() {
+  const saved = localStorage.getItem('theme');
+  const btn = document.getElementById('themeToggle');
+  if (saved === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    btn.textContent = '☀️';
+  } else {
+    document.documentElement.setAttribute('data-theme', 'light');
+    btn.textContent = '🌙';
+  }
+})();
+</script>
+</body>
+</html>
